@@ -1,0 +1,60 @@
+{
+  "name": "@usedataplot/react-native",
+  "version": "0.1.1",
+  "description": "The DataPlot SDK for React Native and Expo apps, with privacy rules built in.",
+  "keywords": [
+    "analytics",
+    "product-analytics",
+    "react-native",
+    "expo",
+    "ios",
+    "android",
+    "dataplot"
+  ],
+  "homepage": "https://github.com/usedataplot/dataplot-react-native#readme",
+  "bugs": "https://github.com/usedataplot/dataplot-react-native/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usedataplot/dataplot-react-native.git"
+  },
+  "author": "DataPlot",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun scripts/build-sdk.ts --external react-native",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "tsc --noEmit && bun run --filter './packages/*' typecheck",
+    "test": "vitest run",
+    "check": "bun run lint && bun run build && bun run typecheck && bun run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@types/node": "26.6.5",
+    "typescript": "7.0.2",
+    "@dataplot/sdk-core": "workspace:*",
+    "vitest": "5.0.5",
+    "react-native": "0.89.1"
+  },
+  "peerDependencies": {
+    "react-native": ">=0.76.0"
+  },
+  "packageManager": "bun@1.4.0",
+  "workspaces": [
+    "packages/*"
+  ]
+}
